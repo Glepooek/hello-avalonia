@@ -12,5 +12,6 @@
         <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/Palette.axaml" />
         <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/InfoBadge.axaml" />
         <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/DemoHeader.axaml" />
+        <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/TextBox.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>
