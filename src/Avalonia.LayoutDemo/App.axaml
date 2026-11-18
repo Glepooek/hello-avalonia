@@ -6,6 +6,6 @@
     <Application.Styles>
         <FluentTheme />
         <!--  Brings in DemoHeader and any future shared control.  -->
-        <StyleInclude Source="avares://Avalonia.Shared/Themes/SharedStyles.axaml" />
+        <StyleInclude Source="avares://Avalonia.DemoKit/Themes/SharedStyles.axaml" />
     </Application.Styles>
 </Application>

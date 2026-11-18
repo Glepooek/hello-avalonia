@@ -1,6 +1,6 @@
 using Avalonia.MusicStore.Models;
 using Avalonia.MusicStore.Views;
-using Avalonia.Shared.Helpers;
+using Avalonia.DemoKit.Helpers;
 using Avalonia.Shared.Messages;
 using Avalonia.Shared.ViewModels;
 using CommunityToolkit.Mvvm.Input;

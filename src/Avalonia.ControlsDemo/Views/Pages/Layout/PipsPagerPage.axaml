@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:shared="using:Avalonia.Shared.Controls"
+             xmlns:shared="using:Avalonia.DemoKit.Controls"
              x:Class="Avalonia.ControlsDemo.Views.Pages.PipsPagerPage">
     <ScrollViewer>
         <StackPanel Margin="12">

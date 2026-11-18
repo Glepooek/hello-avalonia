@@ -1,6 +1,6 @@
 using System.Globalization;
 using Avalonia.Data.Converters;
-using Avalonia.Shared.Converters;
+using Avalonia.DemoKit.Converters;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Exporters.Json;
 

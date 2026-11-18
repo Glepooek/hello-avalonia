@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Theme-aware colors. Referenced with DynamicResource so they follow light/dark switches. -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="BadgeBackground">#EEEDFE</SolidColorBrush>
+            <SolidColorBrush x:Key="BadgeForeground">#3C3489</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="BadgeBackground">#26215C</SolidColorBrush>
+            <SolidColorBrush x:Key="BadgeForeground">#CECBF6</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="BadgeBackground">#EEEDFE</SolidColorBrush>
+            <SolidColorBrush x:Key="BadgeForeground">#3C3489</SolidColorBrush>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

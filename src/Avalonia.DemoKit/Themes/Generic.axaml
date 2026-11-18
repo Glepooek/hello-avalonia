@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Standard control-library theme dictionary, following the template convention where
+        "Themes/Generic.axaml" is a ResourceDictionary that aggregates the control themes.
+        Unlike WPF, Avalonia does not auto-discover this file name; it is a naming convention
+        only. Consumers load these themes through the SharedStyles.axaml entry point, which
+        merges this dictionary into Resources.
+    -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/Palette.axaml" />
+        <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/InfoBadge.axaml" />
+        <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/DemoHeader.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

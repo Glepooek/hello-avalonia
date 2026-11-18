@@ -28,6 +28,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Avalonia.Shared\Avalonia.Shared.csproj" />
+        <ProjectReference Include="..\..\src\Avalonia.DemoKit\Avalonia.DemoKit.csproj" />
     </ItemGroup>
 
     <ItemGroup>

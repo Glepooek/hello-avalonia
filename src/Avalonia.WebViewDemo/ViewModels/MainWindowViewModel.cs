@@ -1,5 +1,5 @@
 using Avalonia.Controls;
-using Avalonia.Shared.Helpers;
+using Avalonia.DemoKit.Helpers;
 using Avalonia.Shared.Messages;
 using Avalonia.Shared.ViewModels;
 using Avalonia.WebViewDemo.Views;

@@ -1,7 +1,7 @@
 <UserControl x:Class="Avalonia.StarterTutorialDemo.Views.Pages.EventsPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:shared="using:Avalonia.Shared.Controls">
+             xmlns:shared="using:Avalonia.DemoKit.Controls">
 
     <StackPanel Margin="12" Spacing="12">
         <shared:DemoHeader Title="事件与响应：Click 事件 + code-behind 处理器" DocPath="docs/get-started/starter-tutorial/establishing-events-and-responses" />

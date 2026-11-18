@@ -1,7 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="using:Avalonia.Shared.Controls">
+                    xmlns:controls="using:Avalonia.DemoKit.Controls">
 
+    <!-- Keyed by type so every DemoHeader picks this theme up automatically. -->
     <ControlTheme x:Key="{x:Type controls:DemoHeader}" TargetType="controls:DemoHeader">
         <Setter Property="Margin" Value="0,0,0,12" />
         <Setter Property="Template">

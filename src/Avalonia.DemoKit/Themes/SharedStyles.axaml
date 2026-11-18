@@ -1,21 +1,33 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!--  Single entry point for demo projects: include this one file, get every shared control.  -->
+
+    <!--
+        Single public entry point for consumers. Avalonia does not auto-discover theme files,
+        so include this one Styles file and you get the control themes (via the Generic
+        ResourceDictionary merged below), the palette, and the shared style classes:
+            <StyleInclude Source="avares://Avalonia.DemoKit/Themes/SharedStyles.axaml" />
+    -->
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="avares://Avalonia.Shared/Controls/DemoHeader.axaml" />
+                <ResourceInclude Source="avares://Avalonia.DemoKit/Themes/Generic.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
 
-    <!--  Section heading above a demonstration block.  -->
+    <!-- Shared style classes live here rather than in individual control themes. -->
+    <Style Selector="TextBlock.badge-caption">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Opacity" Value="0.7" />
+    </Style>
+
+    <!-- Section heading above a demonstration block. -->
     <Style Selector="TextBlock.caption">
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Margin" Value="0,16,0,6" />
     </Style>
 
-    <!--  Neutral frame marking off the area a demonstration plays out in.  -->
+    <!-- Neutral frame marking off the area a demonstration plays out in. -->
     <Style Selector="Border.stage">
         <Setter Property="Background" Value="#20FFFFFF" />
         <Setter Property="BorderBrush" Value="#40FFFFFF" />
@@ -23,7 +35,7 @@
         <Setter Property="CornerRadius" Value="4" />
     </Style>
 
-    <!--  Secondary explanatory text beneath a demonstration.  -->
+    <!-- Secondary explanatory text beneath a demonstration. -->
     <Style Selector="TextBlock.hint">
         <Setter Property="Opacity" Value="0.75" />
         <Setter Property="TextWrapping" Value="Wrap" />

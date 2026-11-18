@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Shared.Helpers;
+using Avalonia.DemoKit.Helpers;
 
 namespace Avalonia.StarterTutorialDemo.Views.Pages
 {

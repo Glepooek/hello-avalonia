@@ -6,7 +6,7 @@
     <Application.Styles>
         <FluentTheme />
         <!--  Brings in DemoHeader plus the shared caption, hint and stage styles.  -->
-        <StyleInclude Source="avares://Avalonia.Shared/Themes/SharedStyles.axaml" />
+        <StyleInclude Source="avares://Avalonia.DemoKit/Themes/SharedStyles.axaml" />
     </Application.Styles>
 
     <Application.Resources>

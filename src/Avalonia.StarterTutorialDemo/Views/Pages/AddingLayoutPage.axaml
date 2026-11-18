@@ -1,7 +1,7 @@
 <UserControl x:Class="Avalonia.StarterTutorialDemo.Views.Pages.AddingLayoutPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:shared="using:Avalonia.Shared.Controls">
+             xmlns:shared="using:Avalonia.DemoKit.Controls">
 
     <StackPanel Margin="12" Spacing="12">
         <shared:DemoHeader Title="添加布局：用 Grid 摆放标签、输入框和按钮" DocPath="docs/get-started/starter-tutorial/adding-some-layout" />

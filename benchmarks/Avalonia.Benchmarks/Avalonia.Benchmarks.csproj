@@ -14,5 +14,6 @@
         <ProjectReference Include="..\..\src\Avalonia.DataBindingDemo\Avalonia.DataBindingDemo.csproj" />
         <ProjectReference Include="..\..\src\Avalonia.LayoutDemo\Avalonia.LayoutDemo.csproj" />
         <ProjectReference Include="..\..\src\Avalonia.Shared\Avalonia.Shared.csproj" />
+        <ProjectReference Include="..\..\src\Avalonia.DemoKit\Avalonia.DemoKit.csproj" />
     </ItemGroup>
 </Project>

@@ -6,6 +6,7 @@
     <Project Path="src/Avalonia.CustomControlsDemo/Avalonia.CustomControlsDemo.csproj" />
     <Project Path="src/Avalonia.DataBindingDemo/Avalonia.DataBindingDemo.csproj" />
     <Project Path="src/Avalonia.DataTemplatesDemo/Avalonia.DataTemplatesDemo.csproj" />
+    <Project Path="src/Avalonia.DemoKit/Avalonia.DemoKit.csproj" />
     <Project Path="src/Avalonia.EventsDemo/Avalonia.EventsDemo.csproj" />
     <Project Path="src/Avalonia.FundamentalsDemo/Avalonia.FundamentalsDemo.csproj" />
     <Project Path="src/Avalonia.GraphicsDemo/Avalonia.GraphicsDemo.csproj" />

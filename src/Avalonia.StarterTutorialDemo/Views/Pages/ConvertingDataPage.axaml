@@ -1,7 +1,7 @@
 <UserControl x:Class="Avalonia.StarterTutorialDemo.Views.Pages.ConvertingDataPage"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:shared="using:Avalonia.Shared.Controls">
+             xmlns:shared="using:Avalonia.DemoKit.Controls">
 
     <StackPanel Margin="12" Spacing="12">
         <shared:DemoHeader Title="数据转换：点击按钮把摄氏温度换算成华氏" DocPath="docs/get-started/starter-tutorial/converting-data" />
