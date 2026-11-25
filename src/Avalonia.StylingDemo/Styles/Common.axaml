@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Add Resources Here -->
+  <!--  Fallback chain: Noto Sans SC for the main face, Inter for glyphs it lacks, and
+        $Default as the last platform-resort. Inter is only available because Program.cs
+        calls .WithInterFont(); without it this middle entry resolves to nothing.  -->
+  <FontFamily x:Key="MixedFontFamily">fonts:DemoFonts#Noto Sans SC, fonts:Inter#Inter, $Default</FontFamily>
+</ResourceDictionary>

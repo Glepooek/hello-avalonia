@@ -53,6 +53,26 @@
                 <TextBlock FontStyle="Italic" Text="Italic" />
                 <TextBlock FontWeight="Black" Text="Black" />
             </StackPanel>
+
+            <TextBlock Classes="caption" Text="4. 嵌入字体集合：fonts:DemoFonts#族名，同族多个文件按字重自动匹配" />
+            <Border Classes="stage" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock FontSize="20" Text="继承全局字体：思源黑体 Noto Sans SC" />
+                    <TextBlock FontFamily="fonts:DemoFonts#Noto Sans SC" FontSize="20"
+                               Text="显式指定同一族：fonts:DemoFonts#Noto Sans SC" />
+                    <TextBlock FontFamily="fonts:DemoFonts#Noto Sans SC" FontWeight="Thin" FontSize="20"
+                               Text="Thin 100 — NotoSansSC-Thin.ttf 的真实字形" />
+                    <TextBlock FontFamily="fonts:DemoFonts#Noto Sans SC" FontWeight="Normal" FontSize="20"
+                               Text="Regular 400 — NotoSansSC-Regular.ttf 的真实字形" />
+                    <TextBlock FontFamily="fonts:DemoFonts#Noto Sans SC" FontWeight="Medium" FontSize="20"
+                               Text="Medium 500 — NotoSansSC-Medium.ttf 的真实字形" />
+                    <TextBlock FontFamily="fonts:DemoFonts#Noto Sans SC" FontWeight="Bold" FontSize="20"
+                               Text="Bold 700 — NotoSansSC-Bold.ttf 的真实字形" />
+                    <TextBlock FontFamily="fonts:DemoFonts#Noto Sans SC" FontWeight="Black" FontSize="20"
+                               Text="Black 900 — 没有对应文件，在 Bold 之上再叠一层 Skia 合成加粗" />
+                </StackPanel>
+            </Border>
+            <TextBlock Classes="hint" Text="Program.cs 的 ConfigureFonts 注册 DemoFontCollection（fonts:DemoFonts → avares://Avalonia.StylingDemo/Assets/Fonts），字体文件由 csproj 的 AvaloniaResource Include=&quot;Assets\**&quot; 打进程序集。App.axaml 用 Style Selector=&quot;:is(TemplatedControl)&quot; 给所有模板控件设置 FontFamily 实现全局字体（FontFamily 是继承属性，TextBlock 不是模板控件但靠继承同样生效；该写法会压过 ControlTheme 里声明的字体，而实例上局部设置的值仍然优先）。全局字体取的是 Styles/Common.axaml 里的 MixedFontFamily 回退链（fonts:DemoFonts#Noto Sans SC → fonts:Inter#Inter → $Default），前一个族缺字时按顺序往后找。# 之后必须是字体 name 表里的族名（Noto Sans SC、iconfont），不是文件名（NotoSansSC-Regular.ttf）。同族四份静态文件靠「ID1 相同、ID2 与 OS/2.usWeightClass 不同」组成一个字重阶梯，Avalonia 按请求字重就近匹配：100–300 落到 Thin，400 落到 Regular，500 落到 Medium，600 以上落到 Bold；超过 700 的请求（800、900）会在 Bold 基础上再叠一层 Skia 合成加粗，所以 800 与 900 看起来一样粗。还要留意字重空隙：请求值低于 400 时 Avalonia 是往更细的方向找，不会就近取 400 —— Fluent 主题给 TabItem 声明的 SemiLight(350) 就会直接落到 Thin（页签变得极细），所以 App.axaml 里单独把 TabItem 钉成 Normal。" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

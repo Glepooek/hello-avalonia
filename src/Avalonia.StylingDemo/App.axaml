@@ -7,13 +7,37 @@
         <FluentTheme />
         <!--  Brings in DemoHeader plus the shared caption, hint and stage styles.  -->
         <StyleInclude Source="avares://Avalonia.DemoKit/Themes/SharedStyles.axaml" />
+        <!--  Global font. :is(TemplatedControl) is the widest selector that can set FontFamily
+              directly, because FontFamily is declared on TemplatedControl (a Panel has no such
+              property). TextBlock is not a TemplatedControl but still picks the font up, since
+              FontFamily is an inherited property. Note this is stronger than setting the font on
+              Window: a value applied here beats one declared in a control's ControlTheme, while a
+              local value such as FontFamily="Consolas" on an instance still wins.
+              The value is the MixedFontFamily fallback chain declared in Styles/Common.axaml:
+              Noto Sans SC from the embedded collection registered in Program.cs
+              (fonts:DemoFonts), then Inter, then $Default for whatever neither face covers.  -->
+        <Style Selector=":is(TemplatedControl)">
+            <Setter Property="FontFamily" Value="{DynamicResource MixedFontFamily}" />
+        </Style>
+        <!--  Fluent's TabItem ControlTheme sets FontWeight=SemiLight (350). Our family only ships
+              100 / 400 / 500 / 700, and Avalonia matches a request below 400 by walking down from
+              the request, so 350 lands on Thin and the tab headers render hairline-thin. Pinning
+              TabItem to Normal keeps the 350 from leaking into the font matcher. A global
+              ":is(TemplatedControl)" weight setter would fix this too, but it would also flatten
+              the weight every other ControlTheme declares, so the fix is scoped to the one control
+              that actually asks for 350.  -->
+        <Style Selector="TabItem">
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
     </Application.Styles>
 
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://Avalonia.StylingDemo/Styles/Common.axaml" />
                 <ResourceInclude Source="avares://Avalonia.StylingDemo/Controls/ToggleChip.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
+        
     </Application.Resources>
 </Application>

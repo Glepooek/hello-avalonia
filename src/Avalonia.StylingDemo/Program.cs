@@ -1,5 +1,5 @@
-using Avalonia;
 using Avalonia.Logging;
+using Avalonia.StylingDemo.Fonts;
 using System;
 
 namespace Avalonia.StylingDemo
@@ -14,6 +14,11 @@ namespace Avalonia.StylingDemo
             => AppBuilder.Configure<App>()
                 .UsePlatformDetect()
                 .WithInterFont()
+                .WithDeveloperTools()
+                .ConfigureFonts(fontManager =>
+                {
+                    fontManager.AddFontCollection(new DemoFontCollection());
+                })
                 .LogToTrace(LogEventLevel.Debug);
     }
 }
