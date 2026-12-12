@@ -31,6 +31,8 @@
     <Project Path="samples/Avalonia.ValueConversionSample/Avalonia.ValueConversionSample.csproj" />
     <Project Path="samples/Avalonia.CommandSample/Avalonia.CommandSample.csproj" />
     <Project Path="samples/Avalonia.BasicMvvmSample/Avalonia.BasicMvvmSample.csproj" />
+    <Project Path="samples/Avalonia.TrayIcon/Avalonia.TrayIcon.csproj" />
+    <Project Path="samples/Avalonia.CalendarDatePickerEx/Avalonia.CalendarDatePickerEx.csproj" />
   </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/Avalonia.Benchmarks/Avalonia.Benchmarks.csproj" />

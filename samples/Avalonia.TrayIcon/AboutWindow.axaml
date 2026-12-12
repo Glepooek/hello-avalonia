@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Avalonia.TrayIcon.AboutWindow"
+        Title="Avalonia 托盘图标示例"
+        Width="600" Height="320"
+        WindowState="Normal"
+        WindowStartupLocation="CenterScreen">
+    <Grid RowDefinitions="*,*,Auto">
+        <Label FontSize="24" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+            Avalonia 托盘图标示例
+        </Label>
+
+        <Label Name="lblActivationMode" Grid.Row="1"
+               FontSize="16"
+               HorizontalContentAlignment="Center"
+               VerticalContentAlignment="Center">
+            激活方式...
+        </Label>
+
+        <Button Name="cmdClose" Click="cmdClose_Click" IsCancel="True"
+                Grid.Row="2" Margin="30" HorizontalAlignment="Center">
+            关闭(_C)
+        </Button>
+    </Grid>
+</Window>

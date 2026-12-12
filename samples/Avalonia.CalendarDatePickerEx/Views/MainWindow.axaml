@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Avalonia.CalendarDatePickerEx.ViewModels"
+        xmlns:helper="using:Avalonia.CalendarDatePickerEx.Helper"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:Avalonia.CalendarDatePickerEx.Controls"
+        Width="620"
+        SizeToContent="Height"
+        mc:Ignorable="d"
+        x:Class="Avalonia.CalendarDatePickerEx.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="扩展日期选择器示例">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="24" Spacing="16">
+            <TextBlock FontSize="24"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource SystemAccentColor}">
+                CalendarDatePickerEx 示例
+            </TextBlock>
+
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                对比内置的 <Run FontWeight="SemiBold">CalendarDatePicker</Run> 和扩展的
+                <Run FontWeight="SemiBold">CalendarDatePickerEx</Run>。扩展控件增加了“昨天 / 今天 / 明天”按钮，
+                并提供更完整的验证逻辑。
+            </TextBlock>
+
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}">
+                两个控件都使用自定义文本转换器，支持简写日期输入：
+            </TextBlock>
+
+            <Border Padding="16"
+                    xml:space="preserve"
+                    CornerRadius="8"
+                    Background="{DynamicResource SystemControlBackgroundListLowBrush}">
+                <StackPanel Spacing="6">
+                    <TextBlock FontWeight="SemiBold">天</TextBlock>
+                    <StackPanel Margin="12,0,0,0" Spacing="4">
+                        <SelectableTextBlock><Run FontFamily="Monospace">    0</Run><Run> - 今天</Run></SelectableTextBlock>
+                        <SelectableTextBlock><Run FontFamily="Monospace">   -1</Run><Run> - 昨天</Run></SelectableTextBlock>
+                        <SelectableTextBlock><Run FontFamily="Monospace">   +1</Run><Run> - 明天</Run></SelectableTextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Padding="16"
+                    xml:space="preserve"
+                    CornerRadius="8"
+                    Background="{DynamicResource SystemControlBackgroundListLowBrush}">
+                <StackPanel Spacing="6">
+                    <TextBlock FontWeight="SemiBold">周</TextBlock>
+                    <StackPanel Margin="12,0,0,0" Spacing="4">
+                        <SelectableTextBlock><Run FontFamily="Monospace">   0w</Run><Run> - 本周</Run></SelectableTextBlock>
+                        <SelectableTextBlock><Run FontFamily="Monospace"> 3w.2</Run><Run> - 三周后的星期二</Run></SelectableTextBlock>
+                        <SelectableTextBlock><Run FontFamily="Monospace">w40.3</Run><Run> - 第 40 周的星期三</Run></SelectableTextBlock>
+                        <SelectableTextBlock><Run FontFamily="Monospace">w3/26</Run><Run> - 2026 年第 3 周的星期一</Run></SelectableTextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="4">
+                <TextBlock FontWeight="SemiBold">内置控件</TextBlock>
+                <CalendarDatePicker SelectedDate="{Binding SelectedDate}"
+                                    PlaceholderText="输入简写日期"
+                                    TextConverter="{x:Static helper:ShorthandDateConverter.Instance}" />
+
+                <Separator Margin="0,8" />
+
+                <TextBlock FontWeight="SemiBold">扩展控件</TextBlock>
+                <controls:CalendarDatePickerEx SelectedDate="{Binding SelectedDate}"
+                                               PlaceholderText="输入简写日期"
+                                               TextConverter="{x:Static helper:ShorthandDateConverter.Instance}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
