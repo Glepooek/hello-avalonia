@@ -1,0 +1,10 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Avalonia.SnowflakesControlSample.App"
+             RequestedThemeVariant="Dark">
+    <!-- The game uses white snowflakes, so a dark theme is easier to read. -->
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>

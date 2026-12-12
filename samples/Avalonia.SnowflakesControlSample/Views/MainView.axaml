@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="using:Avalonia.SnowflakesControlSample.Controls"
+             xmlns:viewModels="using:Avalonia.SnowflakesControlSample.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Avalonia.SnowflakesControlSample.Views.MainView"
+             x:DataType="viewModels:SnowflakeGameViewModel">
+
+    <Design.DataContext>
+        <viewModels:SnowflakeGameViewModel />
+    </Design.DataContext>
+
+    <Panel>
+        <Panel.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0%,100%">
+                <GradientStop Offset="0" Color="DarkBlue" />
+                <GradientStop Offset=".85" Color="LightSkyBlue" />
+                <GradientStop Offset=".85" Color="LimeGreen" />
+                <GradientStop Offset="1" Color="DarkGreen" />
+            </LinearGradientBrush>
+        </Panel.Background>
+
+        <!-- The custom control renders the snowflakes and handles hit-testing. -->
+        <controls:SnowflakesControl HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    IsRunning="{Binding IsGameRunning}"
+                                    Snowflakes="{Binding Snowflakes}"
+                                    Score="{Binding Score}" />
+
+        <!-- Remaining-time progress bar. -->
+        <ProgressBar Maximum="{Binding GameDurationMilliseconds}"
+                     VerticalAlignment="Top"
+                     Foreground="Goldenrod"
+                     Margin="5"
+                     Height="3"
+                     Value="{Binding MillisecondsRemaining}" />
+
+        <!-- The start button is visible only while the game is stopped. -->
+        <Button IsVisible="{Binding !IsGameRunning}"
+                Command="{Binding StartGameCommand}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="►"
+                FontSize="50"
+                CornerRadius="25" />
+    </Panel>
+</UserControl>
