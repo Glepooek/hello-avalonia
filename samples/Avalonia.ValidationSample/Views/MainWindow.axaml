@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Avalonia.ValidationSample.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia.ValidationSample.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:CompileBindings="True"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="数据验证示例">
+
+    <Window.Styles>
+        <Style Selector="TextBox">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="MinWidth" Value="250" />
+        </Style>
+    </Window.Styles>
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <TabbedPage>
+        <ContentPage Header="DataAnnotations">
+            <TextBox Text="{Binding ValidationUsingDataAnnotationViewModel.EMail}"
+                     PlaceholderText="输入电子邮件地址" />
+        </ContentPage>
+
+        <ContentPage Header="INotifyDataErrorInfo">
+            <TextBox Text="{Binding ValidationUsingINotifyDataErrorInfoViewModel.EMail}"
+                     PlaceholderText="输入电子邮件地址" />
+        </ContentPage>
+
+        <ContentPage Header="Setter 中抛异常">
+            <TextBox Text="{Binding ValidationUsingExceptionInsideSetterViewModel.EMail}"
+                     PlaceholderText="输入电子邮件地址" />
+        </ContentPage>
+    </TabbedPage>
+</Window>

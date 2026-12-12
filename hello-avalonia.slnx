@@ -27,6 +27,10 @@
   <Folder Name="/samples/">
     <Project Path="samples/Avalonia.MusicStore/Avalonia.MusicStore.csproj" />
     <Project Path="samples/Avalonia.DialogManagerSample/Avalonia.DialogManagerSample.csproj" />
+    <Project Path="samples/Avalonia.ValidationSample/Avalonia.ValidationSample.csproj" />
+    <Project Path="samples/Avalonia.ValueConversionSample/Avalonia.ValueConversionSample.csproj" />
+    <Project Path="samples/Avalonia.CommandSample/Avalonia.CommandSample.csproj" />
+    <Project Path="samples/Avalonia.BasicMvvmSample/Avalonia.BasicMvvmSample.csproj" />
   </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/Avalonia.Benchmarks/Avalonia.Benchmarks.csproj" />

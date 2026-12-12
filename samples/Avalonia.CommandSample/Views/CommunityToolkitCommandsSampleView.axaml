@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="using:Avalonia.CommandSample.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="viewModels:CommunityToolkitCommandsViewModel"
+             x:Class="Avalonia.CommandSample.Views.CommunityToolkitCommandsSampleView">
+    <Design.DataContext>
+        <viewModels:CommunityToolkitCommandsViewModel />
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, Auto, *" ColumnDefinitions="Auto, *">
+        <TextBlock Grid.Column="0" Grid.Row="0"
+                   Text="命令："
+                   FontWeight="Bold"
+                   VerticalAlignment="Center"
+                   Margin="5" />
+
+        <StackPanel Grid.Column="1" Grid.Row="0" Spacing="5" Margin="5">
+            <Button Command="{Binding OpenThePodBayDoorsDirectCommand}"
+                    Content="打开舱门，HAL。" />
+
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <TextBox Text="{Binding RobotName}" PlaceholderText="机器人名称" />
+                <Button Command="{Binding OpenThePodBayDoorsFellowRobotCommand}"
+                        Content="{Binding RobotName, StringFormat='为 {0} 打开舱门'}"
+                        CommandParameter="{Binding RobotName}" />
+            </StackPanel>
+
+            <Button Command="{Binding OpenThePodBayDoorsCommand}"
+                    Content="开始打开舱门流程" />
+        </StackPanel>
+
+        <Separator Grid.Row="1" Grid.ColumnSpan="2"
+                   HorizontalAlignment="Stretch"
+                   Margin="5"
+                   Height="2"
+                   Background="LightGray" />
+
+        <TextBlock Grid.Column="0" Grid.Row="2"
+                   Text="HAL 9000："
+                   FontWeight="Bold"
+                   Margin="5"
+                   VerticalAlignment="Center" />
+
+        <Border Grid.Column="1" Grid.Row="2"
+                CornerRadius="10" Margin="5"
+                BorderThickness="1" BorderBrush="{DynamicResource SystemAccentColor}">
+            <Grid ColumnDefinitions="*,Auto">
+                <ItemsControl Margin="5" ItemsSource="{Binding ConversationLog}" />
+                <Button Grid.Column="1"
+                        VerticalAlignment="Stretch" VerticalContentAlignment="Center"
+                        Background="Transparent"
+                        Command="{Binding ConversationLog.Clear}"
+                        Content="✕" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

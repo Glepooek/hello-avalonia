@@ -1,0 +1,15 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             RequestedThemeVariant="Light"
+             x:Class="Avalonia.ValueConversionSample.App">
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- This style is optional; it only makes the labels line up nicely. -->
+        <Style Selector="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,5,0" />
+        </Style>
+    </Application.Styles>
+</Application>

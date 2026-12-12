@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Avalonia.BasicMvvmSample.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:DataType="vm:MainWindowViewModel"
+        x:Class="Avalonia.BasicMvvmSample.Views.MainWindow"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="基础 MVVM 示例">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <TabbedPage>
+        <ContentPage Header="手写 INotifyPropertyChanged">
+            <StackPanel DataContext="{Binding SimpleViewModel}" Spacing="10">
+                <TextBlock>输入你的名字：</TextBlock>
+                <TextBox Text="{Binding Name}" />
+                <TextBox Text="{Binding Greeting, Mode=OneWay}"
+                         IsReadOnly="True"
+                         FontWeight="Bold" />
+            </StackPanel>
+        </ContentPage>
+
+        <ContentPage Header="CommunityToolkit.Mvvm">
+            <StackPanel DataContext="{Binding ToolkitViewModel}" Spacing="10">
+                <TextBlock>输入你的名字：</TextBlock>
+                <TextBox Text="{Binding Name}" />
+                <TextBox Text="{Binding Greeting, Mode=OneWay}"
+                         IsReadOnly="True"
+                         FontWeight="Bold" />
+            </StackPanel>
+        </ContentPage>
+    </TabbedPage>
+</Window>
