@@ -45,6 +45,11 @@
     <Project Path="samples/Avalonia.BattleCity/Avalonia.BattleCity.csproj" />
     <Project Path="samples/Avalonia.RectPainter/Avalonia.RectPainter.csproj" />
     <Project Path="samples/Avalonia.SimpleToDoList/Avalonia.SimpleToDoList.csproj" />
+    <Project Path="samples/Avalonia.AdvancedToDoList/SharedControls/SharedControls.csproj" />
+    <Project Path="samples/Avalonia.AdvancedToDoList/AdvancedToDoList/AdvancedToDoList.csproj" />
+    <Project Path="samples/Avalonia.AdvancedToDoList/AdvancedToDoList.Desktop/AdvancedToDoList.Desktop.csproj" />
+    <Project Path="samples/Avalonia.AdvancedToDoList/AdvancedToDoListTests/AdvancedToDoListTests.csproj" />
+    <Project Path="samples/Avalonia.AdvancedToDoList/SharedControlsTests/SharedControlsTests.csproj" />
   </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/Avalonia.Benchmarks/Avalonia.Benchmarks.csproj" />
