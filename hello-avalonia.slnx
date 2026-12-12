@@ -33,6 +33,7 @@
     <Project Path="samples/Avalonia.BasicDataTemplateSample/Avalonia.BasicDataTemplateSample.csproj" />
     <Project Path="samples/Avalonia.FuncDataTemplateSample/Avalonia.FuncDataTemplateSample.csproj" />
     <Project Path="samples/Avalonia.IDataTemplateSample/Avalonia.IDataTemplateSample.csproj" />
+    <Project Path="samples/Avalonia.BasicViewLocatorSample/Avalonia.BasicViewLocatorSample.csproj" />
     <Project Path="samples/Avalonia.ValidationSample/Avalonia.ValidationSample.csproj" />
     <Project Path="samples/Avalonia.ValueConversionSample/Avalonia.ValueConversionSample.csproj" />
     <Project Path="samples/Avalonia.CommandSample/Avalonia.CommandSample.csproj" />
