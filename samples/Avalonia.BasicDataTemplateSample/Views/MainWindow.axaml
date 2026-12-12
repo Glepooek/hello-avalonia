@@ -1,0 +1,72 @@
+<Window x:Class="Avalonia.BasicDataTemplateSample.Views.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:model="using:Avalonia.BasicDataTemplateSample.Models"
+        xmlns:view="using:Avalonia.BasicDataTemplateSample.Views"
+        xmlns:vm="using:Avalonia.BasicDataTemplateSample.ViewModels"
+        Title="基础 DataTemplate 示例"
+        d:DesignHeight="450"
+        d:DesignWidth="800"
+        x:CompileBindings="true"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        mc:Ignorable="d">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Window.Resources>
+        <!-- Add a DataTemplate for any Person. It is stored in Resources so it can be addressed by key. -->
+        <DataTemplate x:Key="My.DataTemplates.Person" DataType="model:Person">
+            <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto, Auto, Auto">
+                <TextBlock Grid.Row="0" Text="姓：" />
+                <TextBlock Grid.Row="0"
+                           Grid.Column="1"
+                           Text="{Binding LastName}" />
+
+                <TextBlock Grid.Row="1" Text="名：" />
+                <TextBlock Grid.Row="1"
+                           Grid.Column="1"
+                           Text="{Binding FirstName}" />
+
+                <TextBlock Grid.Row="2" Text="年龄：" />
+                <TextBlock Grid.Row="2"
+                           Grid.Column="1"
+                           Text="{Binding Age, StringFormat={}{0} 岁}" />
+
+                <TextBlock Grid.Row="3" Text="性别：" />
+                <TextBlock Grid.Row="3"
+                           Grid.Column="1"
+                           Text="{Binding SexText}" />
+            </Grid>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Window.DataTemplates>
+        <!-- Add a DataTemplate for a Student. Put more specific templates first. -->
+        <DataTemplate DataType="model:Student">
+            <StackPanel>
+                <TextBlock FontWeight="Bold"
+                           Text="{Binding Grade, StringFormat='我是 {0} 年级的学生'}" />
+                <!-- Reuse the Person template by key. -->
+                <ContentControl Content="{Binding}"
+                                ContentTemplate="{DynamicResource My.DataTemplates.Person}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- Add a DataTemplate for a Teacher. -->
+        <DataTemplate DataType="model:Teacher">
+            <StackPanel>
+                <TextBlock FontWeight="Bold"
+                           Text="{Binding Subject, StringFormat='我教的是：&quot;{0}&quot;'}" />
+                <!-- Reuse the PersonView UserControl. -->
+                <view:PersonView />
+            </StackPanel>
+        </DataTemplate>
+    </Window.DataTemplates>
+
+    <ListBox ItemsSource="{Binding People}" />
+</Window>

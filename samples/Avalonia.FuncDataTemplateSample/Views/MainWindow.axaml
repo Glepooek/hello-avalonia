@@ -1,0 +1,36 @@
+<Window x:Class="Avalonia.FuncDataTemplateSample.Views.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:dataTemplates="using:Avalonia.FuncDataTemplateSample.DataTemplates"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="using:Avalonia.FuncDataTemplateSample.Models"
+        xmlns:vm="using:Avalonia.FuncDataTemplateSample.ViewModels"
+        Title="FuncDataTemplate 示例"
+        d:DesignHeight="450"
+        d:DesignWidth="800"
+        x:CompileBindings="True"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        mc:Ignorable="d">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <ListBox ItemsSource="{Binding People}">
+        <ListBox.ItemTemplate>
+            <DataTemplate DataType="models:Person">
+                <Grid ColumnDefinitions="Auto, *">
+                    <!-- Reference the static FuncDataTemplate with x:Static. -->
+                    <ContentControl Content="{Binding}"
+                                    ContentTemplate="{x:Static dataTemplates:DataTemplateProvider.GenderDataTemplate}" />
+                    <TextBlock Grid.Column="1"
+                               Margin="10,0"
+                               VerticalAlignment="Center"
+                               Text="{Binding}" />
+                </Grid>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+</Window>
