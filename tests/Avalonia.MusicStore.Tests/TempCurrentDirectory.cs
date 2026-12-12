@@ -32,7 +32,7 @@ namespace Avalonia.MusicStore.Tests
             {
                 context.FillRectangle(Brushes.Red, new Rect(0, 0, width, height));
             }
-            bitmap.Save(Cache(fileName));
+            bitmap.Save(Cache(fileName), PngBitmapEncoderOptions.Default);
         }
 
         public void Dispose()

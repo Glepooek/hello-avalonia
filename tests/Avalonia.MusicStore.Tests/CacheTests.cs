@@ -1,4 +1,5 @@
 using Avalonia.Headless.XUnit;
+using Avalonia.Media.Imaging;
 using Avalonia.MusicStore.Models;
 using Avalonia.MusicStore.ViewModels;
 using System.IO;
@@ -57,7 +58,7 @@ namespace Avalonia.MusicStore.Tests
             await album.SaveToDiskAsync();
 
             using var fresh = new MemoryStream();
-            album.Cover!.Save(fresh);
+            album.Cover!.Save(fresh, PngBitmapEncoderOptions.Default);
             Assert.Equal(fresh.Length, new FileInfo(cwd.Cache("X - Y.bmp")).Length);
         }
 

@@ -28,7 +28,11 @@ namespace Avalonia.WebViewDemo.ViewModels
             ShowWebViewCommand = new RelayCommand(() =>
             {
                 WebViewWindow dialog = new WebViewWindow();
-                dialog.Show(AvaloniaHelper.GetMainWindow());
+                var owner = AvaloniaHelper.GetMainWindow();
+                if (owner is not null)
+                {
+                    dialog.Show(owner);
+                }
             });
 
             // NativeWebDialog hosts web content in its own native window, with no Avalonia Window wrapper.

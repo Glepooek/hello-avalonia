@@ -1,4 +1,4 @@
-﻿using Avalonia.Media.Imaging;
+using Avalonia.Media.Imaging;
 using Avalonia.MusicStore.Models;
 using Avalonia.Shared.ViewModels;
 using System.Threading.Tasks;
@@ -49,7 +49,7 @@ namespace Avalonia.MusicStore.ViewModels
                 await Task.Run(() =>
                 {
                     using var fs = _album.SaveCoverBitmapStream();
-                    bitmap.Save(fs);
+                    bitmap.Save(fs, PngBitmapEncoderOptions.Default);
                 });
             }
         }

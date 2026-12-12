@@ -34,7 +34,11 @@ namespace Avalonia.MusicStore.ViewModels
             ShowAlbumsCommand = new RelayCommand(() =>
             {
                 MusicStoreWindow dialog = new MusicStoreWindow();
-                dialog.ShowDialog(AvaloniaHelper.GetMainWindow());
+                var owner = AvaloniaHelper.GetMainWindow();
+                if (owner is not null)
+                {
+                    _ = dialog.ShowDialog(owner);
+                }
             });
 
             WeakReferenceMessenger.Default.Register<MessageParam>(this);
