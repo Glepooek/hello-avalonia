@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Avalonia.DialogManagerSample.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:services="using:Avalonia.DialogManagerSample.Services"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia.DialogManagerSample.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:CompileBindings="True"
+        services:DialogManager.Register="{Binding}"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="对话框管理器示例">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid ColumnDefinitions="Auto,*"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="5" ColumnSpacing="5"
+          Margin="10">
+
+        <!-- Buttons -->
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   FontWeight="Bold"
+                   Text="输入：" />
+
+        <StackPanel Grid.Column="0" Grid.Row="1"
+                    Orientation="Vertical" Spacing="5">
+
+            <!-- Dialogs -->
+            <TextBlock Text="对话框" />
+            <Button Content="选择文件"
+                    Command="{Binding SelectFilesCommand}" />
+            <Button Content="询问用户名"
+                    Command="{Binding AskForUsernameCommand}" />
+
+            <!-- Notifications -->
+            <TextBlock Text="通知" />
+            <Button Content="显示信息"
+                    Command="{Binding ShowInformationCommand}" />
+            <Button Content="显示错误"
+                    Command="{Binding ShowErrorCommand}" />
+
+            <!-- Clear log -->
+            <TextBlock Text="结果" />
+            <Button Content="清空日志"
+                    Command="{Binding Results.Clear}" />
+        </StackPanel>
+
+        <!-- Results -->
+        <TextBlock Grid.Row="0" Grid.Column="1"
+                   Text="结果：" FontWeight="Bold" />
+        <ListBox Grid.Column="1" Grid.Row="1"
+                 ItemsSource="{Binding Results}" />
+
+        <!-- Notification manager -->
+        <WindowNotificationManager Grid.Row="1" Grid.Column="1"
+                                   services:DialogManager.Register="{Binding NotificationContext}"
+                                   Position="TopRight" />
+    </Grid>
+</Window>
