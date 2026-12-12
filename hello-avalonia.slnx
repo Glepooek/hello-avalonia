@@ -44,6 +44,7 @@
     <Project Path="samples/Avalonia.CalendarDatePickerEx/Avalonia.CalendarDatePickerEx.csproj" />
     <Project Path="samples/Avalonia.BattleCity/Avalonia.BattleCity.csproj" />
     <Project Path="samples/Avalonia.RectPainter/Avalonia.RectPainter.csproj" />
+    <Project Path="samples/Avalonia.SimpleToDoList/Avalonia.SimpleToDoList.csproj" />
   </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/Avalonia.Benchmarks/Avalonia.Benchmarks.csproj" />
