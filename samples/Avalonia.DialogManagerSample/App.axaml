@@ -5,8 +5,58 @@
              RequestedThemeVariant="Light"
              x:Class="Avalonia.DialogManagerSample.App">
 
+    <Application.Resources>
+        <x:Double x:Key="NotificationCardWidth">380</x:Double>
+
+        <SolidColorBrush x:Key="NotificationCardBackgroundBrush" Color="#FFF9FAFB" />
+        <SolidColorBrush x:Key="NotificationCardForegroundBrush" Color="#FF111827" />
+        <SolidColorBrush x:Key="NotificationCardInformationBackgroundBrush" Color="#FF2563EB" />
+        <SolidColorBrush x:Key="NotificationCardSuccessBackgroundBrush" Color="#FF16A34A" />
+        <SolidColorBrush x:Key="NotificationCardWarningBackgroundBrush" Color="#FFD97706" />
+        <SolidColorBrush x:Key="NotificationCardErrorBackgroundBrush" Color="#FFDC2626" />
+        <BoxShadows x:Key="NotificationCardBoxShadow">0 8 24 0 #33000000</BoxShadows>
+    </Application.Resources>
+
     <Application.Styles>
         <FluentTheme />
+
+        <Style Selector="NotificationCard">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#FFE5E7EB" />
+        </Style>
+
+        <Style Selector="NotificationCard:information">
+            <Setter Property="Background" Value="#FFF8FAFC" />
+            <Setter Property="BorderBrush" Value="#FFBFDBFE" />
+        </Style>
+
+        <Style Selector="NotificationCard:success">
+            <Setter Property="Background" Value="#FFF0FDF4" />
+            <Setter Property="BorderBrush" Value="#FFBBF7D0" />
+        </Style>
+
+        <Style Selector="NotificationCard:warning">
+            <Setter Property="Background" Value="#FFFFFBEB" />
+            <Setter Property="BorderBrush" Value="#FFFDE68A" />
+        </Style>
+
+        <Style Selector="NotificationCard:error">
+            <Setter Property="Background" Value="#FFFFF1F2" />
+            <Setter Property="BorderBrush" Value="#FFFECACA" />
+        </Style>
+
+        <Style Selector="NotificationCard /template/ Panel#PART_HeaderBar">
+            <Setter Property="Height" Value="5" />
+        </Style>
+
+        <Style Selector="NotificationCard /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Margin" Value="16" />
+        </Style>
+
+        <Style Selector="WindowNotificationManager /template/ ReversibleStackPanel#PART_Items">
+            <Setter Property="Spacing" Value="8" />
+        </Style>
     </Application.Styles>
 
     <Application.DataTemplates>
