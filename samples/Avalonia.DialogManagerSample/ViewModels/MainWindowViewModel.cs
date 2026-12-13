@@ -1,9 +1,9 @@
-using System;
-using System.Collections.ObjectModel;
-using System.Threading.Tasks;
 using Avalonia.DialogManagerSample.Services;
 using Avalonia.DialogManagerSample.ViewModels.Shared;
 using CommunityToolkit.Mvvm.Input;
+using System;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 
 namespace Avalonia.DialogManagerSample.ViewModels
 {

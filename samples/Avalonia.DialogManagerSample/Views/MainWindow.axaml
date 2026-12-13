@@ -18,7 +18,8 @@
 
     <Grid ColumnDefinitions="Auto,*"
           RowDefinitions="Auto,*,Auto"
-          RowSpacing="5" ColumnSpacing="5"
+          RowSpacing="5"
+          ColumnSpacing="5"
           Margin="10">
 
         <!-- Buttons -->

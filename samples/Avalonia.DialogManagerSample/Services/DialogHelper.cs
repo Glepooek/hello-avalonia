@@ -1,11 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
 using Avalonia.Controls.Templates;
 using Avalonia.Platform.Storage;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Avalonia.DialogManagerSample.Services;
 
@@ -105,7 +105,8 @@ public static class DialogHelper
     /// <param name="expiration">The expiration time of the notification.</param>
     /// <exception cref="InvalidOperationException">If no WindowNotificationManager was found for the given context.</exception>
     public static void ShowNotificationMessage(this IDialogParticipant? context,
-        string title, string message,
+        string title,
+        string message,
         NotificationType notificationType = NotificationType.Information,
         TimeSpan? expiration = null)
     {
